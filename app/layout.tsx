@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { business, award } from "@/data/business";
 import VersionSwitcher from "@/components/VersionSwitcher";
+import SmoothAnchors from "@/components/SmoothAnchors";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://regler-kaeltetechnik.vercel.app"),
@@ -77,6 +78,7 @@ export default function RootLayout({
         />
         {children}
         <VersionSwitcher />
+        <SmoothAnchors />
       </body>
     </html>
   );
