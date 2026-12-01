@@ -7,13 +7,17 @@ import SmoothAnchors from "@/components/SmoothAnchors";
 export const metadata: Metadata = {
   metadataBase: new URL("https://regler-kaeltetechnik.vercel.app"),
   title: {
-    default: `${business.name} – ${business.legalSuffix}`,
+    default: `${business.name} – ${business.claim} | Kälte, Klima, Wärmepumpen`,
     template: `%s – ${business.name}`,
   },
   description:
-    "REGLER Klima & Kältetechnik: Wärmepumpen, Klima- und Kälteanlagen für Privat, Gewerbe und Industrie in Hettenshausen bei Pfaffenhofen — ausgezeichnet mit dem Deutschen Kältepreis 2016.",
+    "Drei Welten, ein Regler: Kälte, Klima und Wärmepumpen für Privatkunden und Gewerbe aus Hettenshausen bei Pfaffenhofen. Immer erst vor Ort anschauen, dann ein Angebot. Ausgezeichnet mit dem Deutschen Kältepreis 2016.",
   keywords: [
     "Kältetechnik Hettenshausen",
+    "Klimaanlage Pfaffenhofen",
+    "Wärmepumpe Pfaffenhofen",
+    "Kühlzelle Kühlraum",
+    "Ausbildung Mechatroniker Kältetechnik",
     "Klimatechnik Pfaffenhofen",
     "Wärmepumpen Bayern",
     "Kälteanlagen Gewerbe",
@@ -23,7 +27,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${business.name} – ${business.legalSuffix}`,
     description:
-      "Wärmepumpen, Klima- und Kälteanlagen für Privat, Gewerbe und Industrie — ausgezeichnet mit dem Deutschen Kältepreis 2016.",
+      "Drei Welten, ein Regler: Kälte, Klima und Wärmepumpen für Privat und Gewerbe. Ausgezeichnet mit dem Deutschen Kältepreis 2016.",
     url: "https://regler-kaeltetechnik.vercel.app",
     siteName: business.name,
     locale: "de_DE",
@@ -44,8 +48,12 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "HVACBusiness",
     name: `${business.name} ${business.legalSuffix}`,
-    image: "https://regler-kaeltetechnik.vercel.app/images/kompressoren.jpg",
+    image: "https://regler-kaeltetechnik.vercel.app/images/gewerbe-kranhub.jpg",
+    logo: "https://regler-kaeltetechnik.vercel.app/images/regler-wortmarke.png",
+    slogan: business.claim,
     telephone: business.phoneDisplay,
+    email: business.email,
+    founder: { "@type": "Person", name: business.owner, jobTitle: business.ownerRole },
     address: {
       "@type": "PostalAddress",
       streetAddress: business.address.street,

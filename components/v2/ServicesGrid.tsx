@@ -53,14 +53,14 @@ export default function ServicesGrid() {
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-xl">
             <p className="font-mono text-[0.66rem] uppercase tracking-[0.24em] text-v2-ice/70">
-              Leistungen
+              Für Gewerbe & Industrie
             </p>
             <h2 className="mt-5 font-v2-display text-3xl font-extrabold leading-[1.05] tracking-tighter text-v2-text sm:text-5xl">
               Sechs Bereiche, ein Handwerk
             </h2>
           </div>
           <p className="max-w-sm text-[0.9rem] leading-relaxed text-v2-muted">
-            Vom Wohnhaus bis zur Prozesskühlung im Betrieb — meist hängt am
+            Vom Café bis zur Prozesskühlung in der Industrie — meist hängt am
             Ende alles am selben Kältekreis.
           </p>
         </div>

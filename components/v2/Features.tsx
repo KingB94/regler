@@ -13,7 +13,7 @@ gsap.registerPlugin(ScrollTrigger);
 const cards = [
   {
     eyebrow: "Anlagenbau",
-    title: "Drei Welten, ein Ansprechpartner",
+    title: "Drei Gewerke, ein Ansprechpartner",
     widget: <SystemShuffler />,
     text: "Wärmepumpe, Klimaanlage, gewerbliche Kälte: Wir planen alle drei Bereiche im selben Haus. Das spart Schnittstellen — und es sorgt dafür, dass Abwärme aus der Kälte dort landet, wo sie Heizkosten spart.",
     bullets: [
@@ -63,7 +63,7 @@ export default function Features() {
 
   return (
     <section
-      id="leistungen"
+      id="anspruch"
       ref={root}
       className="relative border-t border-v2-line/60 bg-v2-deep py-24 sm:py-32"
     >

@@ -13,10 +13,13 @@ import {
 import { business } from "@/data/business";
 import MapEmbed from "@/components/MapEmbed";
 
-const topics = ["Neubau", "Sanierung", "Wartungsvertrag", "Störung"];
+const segments = ["Privat", "Gewerbe"] as const;
+type Segment = (typeof segments)[number];
+const topics = ["Vor-Ort-Termin", "Wartung", "Störung", "Bewerbung"];
 
-export default function Contact() {
+export default function Contact({ segment = "Privat" }: { segment?: Segment }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [kind, setKind] = useState<Segment>(segment);
   const [topic, setTopic] = useState(topics[0]);
   const [form, setForm] = useState({
     name: "",
@@ -33,10 +36,11 @@ export default function Contact() {
     e.preventDefault();
     setStatus("sending");
     const subject = encodeURIComponent(
-      `${topic}: Anfrage über die Website${form.name ? ` von ${form.name}` : ""}`,
+      `${topic} (${kind}): Anfrage über die Website${form.name ? ` von ${form.name}` : ""}`,
     );
     const body = encodeURIComponent(
       [
+        `Kundenart: ${kind}`,
         `Anliegen: ${topic}`,
         `Name: ${form.name}`,
         `E-Mail: ${form.email}`,
@@ -68,15 +72,15 @@ export default function Contact() {
               Kontakt
             </p>
             <h2 className="mt-5 font-v2-display text-3xl font-extrabold leading-[1.05] tracking-tighter text-v2-text sm:text-5xl">
-              Erzählen Sie uns,{" "}
+              Wir kommen vorbei{" "}
               <span className="font-v2-serif font-normal italic text-v2-ice">
-                was gekühlt werden soll
+                und schauen es uns an
               </span>
             </h2>
             <p className="mt-6 max-w-md text-[0.95rem] leading-relaxed text-v2-muted">
-              Ein Anruf reicht meistens, um einzuschätzen, worum es geht. Bei
-              Störungen an einer laufenden Anlage sind wir telefonisch am
-              schnellsten erreichbar.
+              Ein Preis entsteht bei uns erst nach dem Termin vor Ort. Schreiben
+              Sie uns kurz, worum es geht, oder rufen Sie an. Bei Störungen an
+              einer laufenden Anlage sind wir telefonisch am schnellsten.
             </p>
 
             <div className="mt-9 space-y-3">
@@ -203,11 +207,34 @@ export default function Contact() {
                     Anfrage stellen
                   </h3>
                   <p className="mt-2 text-[0.85rem] text-v2-muted">
-                    Je mehr Sie schon wissen, desto konkreter fällt die Antwort
-                    aus.
+                    Je mehr Sie schon wissen, desto besser können wir den
+                    Termin vorbereiten.
                   </p>
 
-                  <div className="mt-7">
+                  <div
+                    role="radiogroup"
+                    aria-label="Kundenart"
+                    className="mt-7 grid grid-cols-2 gap-1 rounded-full border border-v2-line bg-v2-deep/60 p-1"
+                  >
+                    {segments.map((s) => (
+                      <button
+                        key={s}
+                        type="button"
+                        role="radio"
+                        aria-checked={kind === s}
+                        onClick={() => setKind(s)}
+                        className={`rounded-full py-2.5 text-[0.82rem] font-semibold transition-colors ${
+                          kind === s
+                            ? "bg-v2-ice text-v2-deep"
+                            : "text-v2-muted hover:text-v2-text"
+                        }`}
+                      >
+                        {s === "Privat" ? "Privatkunde" : "Gewerbe"}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="mt-6">
                     <span className={label}>Worum geht es?</span>
                     <div className="flex flex-wrap gap-2">
                       {topics.map((t) => (
@@ -292,7 +319,11 @@ export default function Contact() {
                       value={form.message}
                       onChange={(e) => set("message")(e.target.value)}
                       className={`${field} resize-none`}
-                      placeholder="Objekt, Größe, bestehende Anlage, gewünschter Zeitraum…"
+                      placeholder={
+                        kind === "Privat"
+                          ? "Welche Räume, Wohnung oder Haus, gibt es schon eine Anlage, gewünschter Zeitraum…"
+                          : "Objekt, Nutzung, bestehende Anlage, gewünschter Zeitraum…"
+                      }
                     />
                   </div>
 

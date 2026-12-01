@@ -1,15 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
-import { business } from "@/data/business";
-import { services } from "@/data/business";
+import { business, privatServices, services } from "@/data/business";
 import Snowflake from "@/components/v2/Snowflake";
 
-const nav = [
-  { href: "/#leistungen", label: "Leistungen" },
-  { href: "/#anlagen", label: "Anlagen" },
-  { href: "/#ablauf", label: "Ablauf" },
-  { href: "/#auszeichnung", label: "Auszeichnung" },
-  { href: "/#kontakt", label: "Kontakt" },
+const columns = [
+  {
+    label: "Privat",
+    href: "/privat#leistungen",
+    items: privatServices.map((s) => s.eyebrow),
+  },
+  {
+    label: "Gewerbe",
+    href: "/gewerbe#anlagen",
+    items: services.map((s) => s.title),
+  },
 ];
 
 export default function Footer() {
@@ -25,23 +29,19 @@ export default function Footer() {
       <div className="relative mx-auto max-w-7xl px-6 py-16 sm:px-10 sm:py-20 lg:px-16">
         <div className="grid grid-cols-2 gap-10 lg:grid-cols-5">
           <div className="col-span-2">
-            <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white">
-                <Image
-                  src="/images/logo.png"
-                  alt=""
-                  width={36}
-                  height={36}
-                  className="h-7 w-7 object-contain"
-                />
-              </span>
-              <span className="font-v2-display text-lg font-extrabold tracking-tight text-v2-text">
-                REGLER
-              </span>
-            </div>
-            <p className="mt-5 max-w-xs text-[0.88rem] leading-relaxed text-v2-muted">
-              {business.legalSuffix} in {business.address.city}. Wärmepumpen,
-              Klima- und Kälteanlagen für Privat, Gewerbe und Industrie.
+            <Image
+              src="/images/regler-wortmarke.png"
+              alt={business.name}
+              width={850}
+              height={505}
+              className="h-14 w-auto rounded-xl"
+            />
+            <p className="mt-6 font-v2-serif text-2xl italic text-v2-text">
+              {business.claim}.
+            </p>
+            <p className="mt-3 max-w-xs text-[0.88rem] leading-relaxed text-v2-muted">
+              {business.legalSuffix} in {business.address.city}. Kälte, Klima
+              und Wärmepumpen für Privat, Gewerbe und Industrie.
             </p>
             <div className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-v2-line bg-v2-deep/50 px-3.5 py-2">
               <span className="v2-ring-pulse h-1.5 w-1.5 rounded-full bg-v2-ice" />
@@ -51,41 +51,25 @@ export default function Footer() {
             </div>
           </div>
 
-          <div>
-            <p className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-v2-muted/60">
-              Leistungen
-            </p>
-            <ul className="mt-5 space-y-2.5">
-              {services.map((s) => (
-                <li key={s.title}>
-                  <Link
-                    href="/#anlagen"
-                    className="text-[0.85rem] text-v2-text/70 transition-colors hover:text-v2-ice"
-                  >
-                    {s.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <p className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-v2-muted/60">
-              Navigation
-            </p>
-            <ul className="mt-5 space-y-2.5">
-              {nav.map((n) => (
-                <li key={n.href}>
-                  <Link
-                    href={n.href}
-                    className="text-[0.85rem] text-v2-text/70 transition-colors hover:text-v2-ice"
-                  >
-                    {n.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {columns.map((col) => (
+            <div key={col.label}>
+              <p className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-v2-muted/60">
+                {col.label}
+              </p>
+              <ul className="mt-5 space-y-2.5">
+                {col.items.map((item) => (
+                  <li key={item}>
+                    <Link
+                      href={col.href}
+                      className="text-[0.85rem] text-v2-text/70 transition-colors hover:text-v2-ice"
+                    >
+                      {item}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
 
           <div>
             <p className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-v2-muted/60">
@@ -122,6 +106,12 @@ export default function Footer() {
             vorbehalten.
           </p>
           <div className="flex gap-6">
+            <Link
+              href="/#karriere"
+              className="transition-colors hover:text-v2-ice"
+            >
+              Karriere
+            </Link>
             <Link
               href="/impressum"
               className="transition-colors hover:text-v2-ice"

@@ -3,22 +3,28 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X, Phone, ArrowUpRight } from "lucide-react";
 import { business } from "@/data/business";
 
-// Absolute Ziele, damit die Navigation auch auf Impressum und
-// Datenschutz funktioniert.
-const links = [
-  { href: "/#leistungen", label: "Leistungen" },
-  { href: "/#anlagen", label: "Anlagen" },
-  { href: "/#ablauf", label: "Ablauf" },
-  { href: "/#auszeichnung", label: "Auszeichnung" },
-  { href: "/#kontakt", label: "Kontakt" },
-];
+// Seiten, die selbst einen Ablauf- und Kontaktbereich haben. Dort
+// springen die Links innerhalb der Seite, sonst zur Startseite.
+const withSections = ["/", "/privat", "/gewerbe"];
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const local = withSections.includes(pathname) ? "" : "/";
+  const onHome = pathname === "/";
+
+  const links = [
+    { href: "/privat", label: "Privat" },
+    { href: "/gewerbe", label: "Gewerbe" },
+    { href: `${local}#ablauf`, label: "Vor-Ort-Termin" },
+    { href: onHome ? "#karriere" : "/#karriere", label: "Karriere" },
+    { href: `${local}#kontakt`, label: "Kontakt" },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80);
@@ -44,19 +50,23 @@ export default function Nav() {
         }`}
       >
         <div className="flex items-center justify-between gap-4">
-          <Link href="/" className="flex shrink-0 items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white">
-              <Image
-                src="/images/logo.png"
-                alt=""
-                width={36}
-                height={36}
-                className="h-7 w-7 object-contain"
-                priority
-              />
-            </span>
-            <span className="font-v2-display text-[0.95rem] font-extrabold tracking-tight text-v2-text">
-              REGLER
+          <Link
+            href="/"
+            className="flex shrink-0 items-center gap-3"
+            aria-label={`${business.name} Startseite`}
+          >
+            <Image
+              src="/images/regler-wortmarke.png"
+              alt=""
+              width={850}
+              height={505}
+              className="h-9 w-auto rounded-lg"
+              priority
+            />
+            <span className="hidden font-mono text-[0.58rem] uppercase leading-tight tracking-[0.16em] text-v2-text/60 sm:block">
+              Kälte · Klima
+              <br />
+              Wärmepumpen
             </span>
           </Link>
 
@@ -81,7 +91,7 @@ export default function Nav() {
               {business.phoneDisplay}
             </a>
             <Link
-              href="/#kontakt"
+              href={`${local}#kontakt`}
               className="v2-btn inline-flex items-center gap-1.5 rounded-full bg-v2-ice px-4 py-2 text-[0.8rem] font-semibold text-v2-deep shadow-lg shadow-v2-ice/25"
             >
               Anfrage
@@ -102,9 +112,13 @@ export default function Nav() {
       {open && (
         <div className="fixed inset-0 z-[60] bg-v2-deep/95 backdrop-blur-2xl lg:hidden">
           <div className="flex items-center justify-between px-6 py-6">
-            <span className="font-v2-display text-lg font-extrabold tracking-tight">
-              REGLER
-            </span>
+            <Image
+              src="/images/regler-wortmarke.png"
+              alt={business.name}
+              width={850}
+              height={505}
+              className="h-10 w-auto rounded-lg"
+            />
             <button
               onClick={() => setOpen(false)}
               aria-label="Menü schließen"

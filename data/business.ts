@@ -10,11 +10,12 @@
 export const business = {
   name: "REGLER",
   legalSuffix: "Klima & Kältetechnik GmbH & Co. KG",
-  claim: "Kälte, Klima, Wärmepumpen — ausgezeichnet effizient",
+  // Slogan laut Kundengespräch (Dezember 2026)
+  claim: "Drei Welten, ein Regler",
+  worlds: ["Kälte", "Klima", "Wärmepumpen"],
   phoneDisplay: "08441 871747",
   phoneHref: "tel:+498441871747",
-  // TODO: Es wurde keine öffentliche geschäftliche E-Mail-Adresse
-  // gefunden — bitte durch die echte Adresse ersetzen.
+  // Bestätigt durch das Firmenbanner des Kunden.
   email: "info@regler-kaeltetechnik.de",
   address: {
     street: "Hauptstraße 1",
@@ -26,10 +27,8 @@ export const business = {
     lat: 48.49407,
     lng: 11.5048,
   },
-  // TODO: Aus einer Handwerkskammer-Ausbildungsanzeige übernommen —
-  // bitte gegenprüfen.
   owner: "Martin Regler",
-  ownerRole: "Inhaber & Geschäftsführer",
+  ownerRole: "Kälteanlagenbaumeister",
   legalForm: "GmbH & Co. KG",
   registerNote: "Amtsgericht Ingolstadt, HRA 3631",
   // TODO: Bitte tatsächliche Öffnungszeiten bestätigen/anpassen.
@@ -129,3 +128,142 @@ export const gallery: GalleryItem[] = [
     caption: "Technikraum einer Kälte- und Klimaanlage",
   },
 ];
+
+// ---------------------------------------------------------------
+// Privat & Gewerbe
+//
+// Die Website trennt seit Dezember 2026 zwischen Privatkunden und
+// Gewerbe. Gewerbe nutzt die sechs Bereiche aus `services` (oben),
+// Privat bekommt eine eigene, kürzere Liste mit eigenen Fotos.
+// ---------------------------------------------------------------
+
+export type DetailService = {
+  title: string;
+  eyebrow: string;
+  description: string;
+  points: string[];
+  img: string;
+  alt: string;
+};
+
+export const privatServices: DetailService[] = [
+  {
+    eyebrow: "Klimaanlage",
+    title: "Kühle Räume, ohne Zugluft und Brummen",
+    description:
+      "Ob Schlafzimmer unterm Dach oder die ganze Wohnung: Wir schauen uns die Räume an und planen nur so viele Geräte, wie Sie wirklich brauchen.",
+    points: [
+      "Single-Split: ein Außengerät für einen Raum",
+      "Multi-Split: ein Außengerät für mehrere Räume",
+      "Montage, Inbetriebnahme und Einweisung",
+    ],
+    img: "/images/privat-klimaanlage-wohnraum.jpg",
+    alt: "Weißes Klima-Innengerät über einem Fenster in einem holzvertäfelten Wohnraum",
+  },
+  {
+    eyebrow: "Wärmepumpe",
+    title: "Heizen mit Umweltwärme",
+    description:
+      "Im Neubau oder als Ersatz für die alte Heizung. Ausgelegt auf Ihr Haus und darauf, was die Anlage später im Betrieb kostet, nicht nur in der Anschaffung.",
+    points: [
+      "Auslegung nach Besichtigung vor Ort",
+      "Neubau und Bestand",
+      "Einregelung in den ersten Betriebswochen",
+    ],
+    img: "/images/privat-aussengeraet-neubau.jpg",
+    alt: "Außengerät mit zwei Ventilatoren an der weißen Fassade eines Neubaus",
+  },
+  {
+    eyebrow: "Kühlraum & Kühlzelle",
+    title: "Eigene Kühlung für Vorräte, Getränke oder Wild",
+    description:
+      "Eine Kühlzelle im Keller, in der Garage oder im Nebengebäude. Wir bauen sie nach Maß und stimmen die Kältetechnik auf das ab, was darin gelagert wird.",
+    points: ["Kühlzellen nach Maß", "Kühlräume im Bestand nachrüsten"],
+    img: "/images/privat-aussengeraet-garten.jpg",
+    alt: "Außengerät seitlich an einem Wohnhaus zwischen Hauswand und Hecke",
+  },
+  {
+    eyebrow: "Wartung & Kundendienst",
+    title: "Damit die Anlage lange sparsam läuft",
+    description:
+      "Auch eine kleine Klimaanlage oder Wärmepumpe braucht Pflege. Wir reinigen, prüfen und kommen, wenn etwas nicht stimmt.",
+    points: [
+      "Regelmäßige Wartung",
+      "Kundendienst bei Störungen",
+      "Auch für Geräte, die wir nicht selbst eingebaut haben",
+    ],
+    img: "/images/privat-split-aussengeraet.jpg",
+    alt: "Klima-Außengerät an einer Hauswand unter einem Fenster mit grünem Fensterladen",
+  },
+];
+
+export type Photo = { src: string; alt: string; caption: string };
+
+export const gewerbePhotos: Photo[] = [
+  {
+    src: "/images/gewerbe-kranhub.jpg",
+    alt: "Autokran hebt Verflüssiger auf ein Gebäude in der Innenstadt, davor der REGLER-Transporter",
+    caption: "Verflüssiger per Kran aufs Dach",
+  },
+  {
+    src: "/images/gewerbe-kuehltheke.jpg",
+    alt: "Lange gekühlte Verkaufstheke in einem Café",
+    caption: "Kühltheke im Café",
+  },
+  {
+    src: "/images/gewerbe-verdichter.jpg",
+    alt: "Grüne Hubkolbenverdichter mit Kupferverrohrung in einer Kälteanlage",
+    caption: "Verdichter einer Verbundanlage",
+  },
+  {
+    src: "/images/gewerbe-regelung-waermerueckgewinnung.jpg",
+    alt: "Bildschirm einer Anlagenregelung mit Speicher, Temperaturen und Enthitzer",
+    caption: "Regelung mit Wärmerückgewinnung",
+  },
+  {
+    src: "/images/gewerbe-baustelle-innenstadt.jpg",
+    alt: "REGLER-Transporter mit Anhänger und Material vor einer eingerüsteten Baustelle",
+    caption: "Anlieferung auf der Baustelle",
+  },
+];
+
+// ---------------------------------------------------------------
+// Vor-Ort-Prinzip (O-Ton aus dem Kundengespräch)
+// ---------------------------------------------------------------
+
+export const vorOrt = {
+  quote: "Möglichst wenig Geräte, möglichst viel erreichen.",
+  principles: [
+    "Minimaler Geräteaufwand",
+    "Maximale Effizienz",
+    "Weniger Investitionskosten",
+    "Betriebskosten über den ganzen Lebenszyklus",
+    "Anlagenoptimierung im Bestand",
+  ],
+};
+
+// ---------------------------------------------------------------
+// Stellenanzeige
+//
+// TODO: Platzhalter. Der Kunde schickt eine ausgearbeitete
+// Stellenanzeige nach. Dann hier Stellen, Text und Vorteile ersetzen
+// und das JobPosting-Markup für Google (app/(main)/page.tsx) prüfen.
+// ---------------------------------------------------------------
+
+export const jobs = {
+  intro:
+    "Die Auftragsbücher sind voll, und es wird nicht weniger. Wir suchen Leute, die Technik mögen und gern mit anpacken. Ob mit Berufserfahrung oder als Azubi: Melde dich einfach.",
+  positions: [
+    { title: "Mechatroniker/in für Kältetechnik (m/w/d)", type: "Vollzeit" },
+    {
+      title: "Ausbildung Mechatroniker/in für Kältetechnik (m/w/d)",
+      type: "Ausbildung",
+    },
+  ],
+  perks: [
+    "Kleines Team, kurze Wege, direkter Draht zum Meister",
+    "Jeden Tag anders: Wohnhaus, Café, Hochschule, Industrie",
+    "Technik auf Preisträger-Niveau",
+    "Gemeinsam auf Fachmessen",
+  ],
+};
