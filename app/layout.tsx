@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { business, award } from "@/data/business";
-import VersionSwitcher from "@/components/VersionSwitcher";
 import SmoothAnchors from "@/components/SmoothAnchors";
 
 export const metadata: Metadata = {
@@ -85,7 +84,6 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
-        <VersionSwitcher />
         <SmoothAnchors />
       </body>
     </html>

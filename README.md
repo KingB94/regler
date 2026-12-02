@@ -8,27 +8,19 @@ selbst gehosteten Schriftarten (kein Nachladen von Google Fonts o. ä.).
 
 ## Drei Entwürfe, einer davon aktiv
 
-Das Projekt enthält drei vollständige Gestaltungsvarianten derselben Website.
-Alle drei nutzen dieselben Inhalte aus `data/business.ts` und dieselben Fotos —
-nur Gestaltung, Aufbau und Tonfall unterscheiden sich.
+Der Kunde hat sich im Dezember 2026 für Entwurf 2 („dunkel & filmisch“)
+entschieden: Nachtblau mit Eis- und Glut-Akzent, große Headlines,
+scroll-gesteuerte Animationen. Die beiden anderen Entwürfe wurden entfernt.
 
-| Route | Entwurf | Charakter |
-|---|---|---|
-| `/` | **2 — dunkel & filmisch** (aktiv) | Nachtblau mit Eis- und Glut-Akzent, große Headlines, scroll-gesteuerte Animationen |
-| `/v1` | 1 — technisch-editorial | Eisblau/Stahlblau, Space Grotesk, Typenschild-Optik, sachlich |
-| `/v3` | 3 — warm & handwerklich | Papierton, große Serifenschrift (Fraunces), Magazin-Layout, ruhig |
+| Route | Inhalt |
+|---|---|
+| `/` | Startseite: Slogan, Stellenanzeige, Weiche Privat / Gewerbe |
+| `/privat` | Leistungen für Privatkunden |
+| `/gewerbe` | Leistungen für Gewerbe und Industrie, Fotos, Kran-Zeitraffer |
+| `/karriere` | Stellenanzeige (Ziel der Instagram-Werbung), mit JobPosting-Markup |
+| `/impressum`, `/datenschutz` | Rechtliches |
 
-Entwurf 2 ist die Hauptseite; Impressum und Datenschutz laufen im selben Design.
-Die beiden anderen Entwürfe bleiben zum Vergleich erreichbar und sind für
-Suchmaschinen auf `noindex` gesetzt. Unten auf jeder Seite liegt ein kleiner
-Umschalter, mit dem man zwischen den drei Entwürfen springen kann.
-
-**Wenn die Entscheidung endgültig ist:** die Ordner `app/v1`, `app/v3`,
-`components/v1`-Reste (`Header.tsx`, `Footer.tsx`, `Hero.tsx`, `About.tsx`,
-`Award.tsx`, `Gallery.tsx`, `Services.tsx`, `ServiceIcons.tsx`,
-`SegmentsMarquee.tsx`, `IceCrystal.tsx`, `Button.tsx`, `Contact.tsx`,
-`ContactForm.tsx`) und `components/v3` löschen, dazu `<VersionSwitcher />` aus
-`app/layout.tsx` sowie `components/VersionSwitcher.tsx` entfernen.
+Alle Inhalte stehen in `data/business.ts`, die Bausteine in `components/v2`.
 
 ## ⚠️ Vor dem Live-Schalten unbedingt prüfen
 
@@ -88,10 +80,7 @@ Dateiname) oder in `data/business.ts` auf einen neuen Dateinamen verweisen.
 - [Next.js 16](https://nextjs.org) (App Router, React 19)
 - [Tailwind CSS 4](https://tailwindcss.com)
 - Schriften via [Fontsource](https://fontsource.org), alle selbst gehostet
-  (DSGVO-freundlich):
-  - Entwurf 1: Space Grotesk, Public Sans, JetBrains Mono
-  - Entwurf 2: Plus Jakarta Sans, Cormorant Garamond, Inter, JetBrains Mono
-  - Entwurf 3: Fraunces, Inter
-- [GSAP](https://gsap.com) (ScrollTrigger) für die Scroll-Animationen in
-  Entwurf 2 und 3
+  (DSGVO-freundlich): Plus Jakarta Sans, Cormorant Garamond, Inter,
+  JetBrains Mono
+- [GSAP](https://gsap.com) (ScrollTrigger) für die Scroll-Animationen
 - [lucide-react](https://lucide.dev) für UI-Icons

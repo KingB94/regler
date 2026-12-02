@@ -97,38 +97,6 @@ export const services: Service[] = [
   },
 ];
 
-export type GalleryItem = {
-  src: string;
-  alt: string;
-  caption: string;
-  span?: "wide" | "tall" | "normal";
-};
-
-export const gallery: GalleryItem[] = [
-  {
-    src: "/images/maschinenraum-1.jpg",
-    alt: "Blick in einen Maschinenraum mit mehreren Rohrleitungen und Manometern",
-    caption: "Maschinenraum einer betreuten Anlage",
-    span: "wide",
-  },
-  {
-    src: "/images/rohrleitungen-ventile.jpg",
-    alt: "Nahaufnahme dreier Rohrleitungen mit Manometern und grünen Absperrventilen",
-    caption: "Präzise Rohrleitungstechnik im Detail",
-    span: "tall",
-  },
-  {
-    src: "/images/kompressoren.jpg",
-    alt: "Kompressorenaggregat mit REGLER-Kennzeichnung im Kälteanlagenraum",
-    caption: "Kälteanlage mit REGLER-Kennzeichnung",
-  },
-  {
-    src: "/images/maschinenraum-2.jpg",
-    alt: "Reihe von Rohrleitungen mit Reglern und Manometern in einem Technikraum",
-    caption: "Technikraum einer Kälte- und Klimaanlage",
-  },
-];
-
 // ---------------------------------------------------------------
 // Privat & Gewerbe
 //

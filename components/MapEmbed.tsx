@@ -3,40 +3,23 @@
 import { useState } from "react";
 import { MapPin } from "lucide-react";
 
-type Tone = "v1" | "v2" | "v3";
-
-const tones: Record<Tone, { button: string; icon: string; note: string }> = {
-  v1: {
-    button: "bg-navy-raised text-frost hover:bg-navy",
-    icon: "text-brand-red",
-    note: "text-frost/55",
-  },
-  v2: {
-    button: "bg-v2-raised text-v2-text hover:bg-v2-deep",
-    icon: "text-v2-ice",
-    note: "text-v2-muted",
-  },
-  v3: {
-    button: "bg-v3-paper-deep text-v3-ink hover:bg-v3-line",
-    icon: "text-v3-clay",
-    note: "text-v3-muted",
-  },
+const t = {
+  button: "bg-v2-raised text-v2-text hover:bg-v2-deep",
+  icon: "text-v2-ice",
+  note: "text-v2-muted",
 };
 
 export default function MapEmbed({
   lat,
   lng,
   title,
-  tone = "v1",
 }: {
   lat: number;
   lng: number;
   title: string;
-  tone?: Tone;
 }) {
   const [loaded, setLoaded] = useState(false);
   const mapSrc = `https://www.google.com/maps?q=${lat},${lng}&z=15&output=embed`;
-  const t = tones[tone];
 
   if (loaded) {
     return (

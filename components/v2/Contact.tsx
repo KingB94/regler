@@ -145,7 +145,6 @@ export default function Contact({ segment = "Privat" }: { segment?: Segment }) {
                     lat={business.geo.lat}
                     lng={business.geo.lng}
                     title={`Karte: ${business.name}, ${business.address.full}`}
-                    tone="v2"
                   />
                 </div>
               </div>

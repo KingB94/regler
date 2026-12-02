@@ -1,16 +1,9 @@
 @import "tailwindcss";
 
-/* --- Entwurf 1: technisch-editorial ------------------------------- */
-@import "@fontsource/space-grotesk/500.css";
-@import "@fontsource/space-grotesk/600.css";
-@import "@fontsource/space-grotesk/700.css";
-@import "@fontsource/public-sans/400.css";
-@import "@fontsource/public-sans/500.css";
-@import "@fontsource/public-sans/600.css";
+/* Schriften: Plus Jakarta Sans (Headlines), Cormorant Garamond (kursive
+   Akzente), Inter (Fließtext), JetBrains Mono (kleine Labels). */
 @import "@fontsource/jetbrains-mono/400.css";
 @import "@fontsource/jetbrains-mono/500.css";
-
-/* --- Entwurf 2: dunkel & filmisch --------------------------------- */
 @import "@fontsource/plus-jakarta-sans/500.css";
 @import "@fontsource/plus-jakarta-sans/600.css";
 @import "@fontsource/plus-jakarta-sans/700.css";
@@ -22,39 +15,12 @@
 @import "@fontsource/inter/500.css";
 @import "@fontsource/inter/600.css";
 
-/* --- Entwurf 3: warm & handwerklich ------------------------------- */
-@import "@fontsource/fraunces/400.css";
-@import "@fontsource/fraunces/500.css";
-@import "@fontsource/fraunces/600.css";
-@import "@fontsource/fraunces/700.css";
-@import "@fontsource/fraunces/400-italic.css";
-
 /* ---------------------------------------------------------
-   REGLER — Design tokens
-   Kühles Eisblau + tiefes Stahlblau aus dem eigenen Logo,
-   dazu ein warmes Rot als Akzent (ebenfalls aus dem Logo) —
-   der Kontrast zwischen kalt (Kälte/Klima) und warm
-   (Wärmepumpen) ist Programm.
+   REGLER — Design-Tokens
+   Nachtblau als Grund, Eisblau für Kälte und Klima, Glut-Orange
+   für Wärme und Handlungsaufrufe.
    --------------------------------------------------------- */
 :root {
-  --ink: #101a20;
-  --navy: #0e212e;
-  --navy-raised: #172e3d;
-  --navy-line: #2a4353;
-  --frost: #eef5f8;
-  --frost-raised: #e2eef3;
-  --frost-line: #cddce3;
-  --ice: #66b8dd;
-  --ice-deep: #2e7da6;
-  --brand-red: #d6472e;
-  --brand-red-deep: #b93a24;
-  --cloud: #9fb4c0;
-
-  --font-display: "Space Grotesk", sans-serif;
-  --font-body: "Public Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-
-  /* Entwurf 2 — Nachtblau, Eis, Glut */
   --v2-deep: #070a0e;
   --v2-surface: #0d1218;
   --v2-raised: #141c24;
@@ -67,40 +33,13 @@
   --v2-text: #f1f6f9;
   --v2-muted: #8b9ba8;
 
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --font-v2-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-v2-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
   --font-v2-body: "Inter", ui-sans-serif, system-ui, sans-serif;
-
-  /* Entwurf 3 — Papier, Ton, Tanne */
-  --v3-paper: #f7f3ec;
-  --v3-paper-raised: #fffdfa;
-  --v3-paper-deep: #ece5d9;
-  --v3-line: #ddd4c5;
-  --v3-ink: #1d1b17;
-  --v3-muted: #6c665c;
-  --v3-clay: #b0521f;
-  --v3-clay-soft: #ecd8c8;
-  --v3-pine: #1f4a44;
-  --v3-pine-soft: #cfdedb;
-
-  --font-v3-display: "Fraunces", ui-serif, Georgia, serif;
-  --font-v3-body: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 @theme inline {
-  --color-ink: var(--ink);
-  --color-navy: var(--navy);
-  --color-navy-raised: var(--navy-raised);
-  --color-navy-line: var(--navy-line);
-  --color-frost: var(--frost);
-  --color-frost-raised: var(--frost-raised);
-  --color-frost-line: var(--frost-line);
-  --color-ice: var(--ice);
-  --color-ice-deep: var(--ice-deep);
-  --color-brand-red: var(--brand-red);
-  --color-brand-red-deep: var(--brand-red-deep);
-  --color-cloud: var(--cloud);
-
   --color-v2-deep: var(--v2-deep);
   --color-v2-surface: var(--v2-surface);
   --color-v2-raised: var(--v2-raised);
@@ -113,25 +52,10 @@
   --color-v2-text: var(--v2-text);
   --color-v2-muted: var(--v2-muted);
 
-  --color-v3-paper: var(--v3-paper);
-  --color-v3-paper-raised: var(--v3-paper-raised);
-  --color-v3-paper-deep: var(--v3-paper-deep);
-  --color-v3-line: var(--v3-line);
-  --color-v3-ink: var(--v3-ink);
-  --color-v3-muted: var(--v3-muted);
-  --color-v3-clay: var(--v3-clay);
-  --color-v3-clay-soft: var(--v3-clay-soft);
-  --color-v3-pine: var(--v3-pine);
-  --color-v3-pine-soft: var(--v3-pine-soft);
-
-  --font-display: var(--font-display);
-  --font-body: var(--font-body);
   --font-mono: var(--font-mono);
   --font-v2-display: var(--font-v2-display);
   --font-v2-serif: var(--font-v2-serif);
   --font-v2-body: var(--font-v2-body);
-  --font-v3-display: var(--font-v3-display);
-  --font-v3-body: var(--font-v3-body);
 }
 
 * {
@@ -154,44 +78,21 @@ html {
 }
 
 body {
-  background: var(--frost);
-  color: var(--ink);
-  font-family: var(--font-body);
+  background: var(--v2-deep);
+  color: var(--v2-text);
+  font-family: var(--font-v2-body);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
-/* Überscroll-Farbe je Entwurf, damit oben/unten nichts durchblitzt. */
-body:has(.v2-root) {
-  background: var(--v2-deep);
-}
-body:has(.v3-root) {
-  background: var(--v3-paper);
-}
-
 ::selection {
-  background: var(--ice);
-  color: var(--navy);
-}
-
-:focus-visible {
-  outline: 2px solid var(--brand-red);
-  outline-offset: 3px;
-}
-
-.v2-root ::selection {
   background: var(--v2-ice);
   color: var(--v2-deep);
 }
-.v2-root :focus-visible {
+
+:focus-visible {
   outline: 2px solid var(--v2-ice);
-}
-.v3-root ::selection {
-  background: var(--v3-clay-soft);
-  color: var(--v3-ink);
-}
-.v3-root :focus-visible {
-  outline: 2px solid var(--v3-clay);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -208,75 +109,8 @@ body:has(.v3-root) {
   }
 }
 
-/* Alle eigenen Klassen liegen in @layer components, damit Tailwind-
-   Utilities (z. B. text-[0.6rem]) sie im Zweifel überschreiben können. */
-@layer components {
-  /* Spec-plate style eyebrow badge, echoing the equipment name-plates
-     visible throughout the workshop photography. */
-  .plate-badge {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5em;
-    padding: 0.3em 0.7em;
-    border: 1px solid currentColor;
-    border-radius: 3px;
-  }
-
-  /* Brand strip marquee */
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: marquee 34s linear infinite;
-  }
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
-  }
-}
-
-/* Ice-crystal reveal on load */
-@layer components {
-  .crystal-reveal {
-    opacity: 0;
-    transform: scale(0.92) rotate(-6deg);
-    animation: crystal-in 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.15s;
-  }
-}
-
-@keyframes crystal-in {
-  to {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .crystal-reveal {
-    opacity: 1;
-    transform: none;
-    animation: none;
-  }
-}
-
-/* =========================================================
-   Entwurf 2 — dunkel & filmisch
-   ========================================================= */
-
+/* Eigene Klassen liegen in @layer components, damit Tailwind-Utilities
+   sie im Zweifel überschreiben können. */
 @layer components {
   .v2-root {
     font-family: var(--font-v2-body);
@@ -425,100 +259,4 @@ body:has(.v3-root) {
 }
 .v2-sweep {
   animation: sweep-line 3.4s ease-in-out infinite;
-}
-
-/* =========================================================
-   Entwurf 3 — warm & handwerklich
-   ========================================================= */
-
-@layer components {
-  .v3-root {
-    font-family: var(--font-v3-body);
-    color: var(--v3-ink);
-    background: var(--v3-paper);
-  }
-
-  .v3-root h1,
-  .v3-root h2,
-  .v3-root h3 {
-    font-family: var(--font-v3-display);
-  }
-
-  .v3-paper-tex {
-    background-image: radial-gradient(
-      rgba(29, 27, 23, 0.045) 1px,
-      transparent 1px
-    );
-    background-size: 5px 5px;
-  }
-
-  .v3-rule {
-    height: 1px;
-    background: var(--v3-line);
-  }
-
-  .v3-label {
-    font-family: var(--font-v3-body);
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-  }
-
-  .v3-link-underline {
-    background-image: linear-gradient(currentColor, currentColor);
-    background-size: 0% 1px;
-    background-repeat: no-repeat;
-    background-position: 0 100%;
-    transition: background-size 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .v3-link-underline:hover {
-    background-size: 100% 1px;
-  }
-}
-
-@keyframes v3-rise {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.v3-rise {
-  animation: v3-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-/* Signatur-Animation Entwurf 3: aufsteigende Wärme über dem Register */
-@keyframes ember-rise {
-  0% {
-    transform: translate(-50%, 96px) scale(0.7);
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
-  }
-  78% {
-    opacity: 0.9;
-  }
-  100% {
-    transform: translate(-50%, -8px) scale(1.05);
-    opacity: 0;
-  }
-}
-@keyframes ember-halo {
-  0% {
-    transform: translateX(-50%) scale(0.5);
-    opacity: 0.6;
-  }
-  85% {
-    transform: translateX(-50%) scale(3);
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(-50%) scale(3);
-    opacity: 0;
-  }
 }

@@ -60,13 +60,13 @@ export default function TrustSignals() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-v2-deep/75 via-transparent to-transparent" />
               </div>
-              <div className="absolute -bottom-6 -right-4 hidden w-40 overflow-hidden rounded-2xl border border-v2-line/70 shadow-2xl sm:block">
-                <div className="relative aspect-[3/4]">
+              <div className="absolute -bottom-8 -right-4 hidden w-60 overflow-hidden rounded-2xl border border-v2-line/70 shadow-2xl sm:block">
+                <div className="relative aspect-[1116/839]">
                   <Image
                     src="/images/kaeltepreis-urkunde.jpg"
-                    alt="Urkunde zum Deutschen Kältepreis 2016"
+                    alt="Preisträger des Deutschen Kältepreises 2016, Bundesministerium für Umwelt, Naturschutz, Bau und Reaktorsicherheit"
                     fill
-                    sizes="160px"
+                    sizes="240px"
                     className="object-cover"
                   />
                 </div>

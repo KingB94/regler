@@ -1,28 +1,42 @@
+import Link from "next/link";
+import { ArrowUpRight, Phone } from "lucide-react";
 import { business } from "@/data/business";
-import IceCrystal from "@/components/IceCrystal";
-import Button from "@/components/Button";
 
 export default function NotFound() {
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-navy px-5 text-center text-frost">
-      <IceCrystal
-        className="pointer-events-none absolute left-1/2 top-1/2 w-[70%] max-w-[520px] -translate-x-1/2 -translate-y-1/2 text-navy-raised"
-        strokeWidth={3}
-      />
+    <div className="v2-root relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 text-center">
+      <div className="v2-noise" aria-hidden />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[28rem] w-[28rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-v2-ice/10 blur-[120px]" />
+
       <div className="relative">
-        <span className="plate-badge text-brand-red">404</span>
-        <h1 className="mt-6 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-          Hier ist es kalt — und leer.
-        </h1>
-        <p className="mx-auto mt-4 max-w-md text-frost/70">
-          Die gesuchte Seite gibt es nicht (mehr). Zurück zur Startseite von {business.name}
-          oder rufen Sie uns direkt an.
+        <p className="font-mono text-[0.66rem] uppercase tracking-[0.26em] text-v2-ember">
+          Fehler 404
         </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-          <Button href="/">Zur Startseite</Button>
-          <Button href={business.phoneHref} variant="outline">
+        <h1 className="mt-6 font-v2-display text-4xl font-extrabold leading-[1] tracking-tighter text-v2-text sm:text-6xl">
+          Hier ist es kalt.
+          <span className="mt-1 block font-v2-serif text-[2.8rem] font-normal italic tracking-tight text-v2-ice sm:text-[4.4rem]">
+            Und leer.
+          </span>
+        </h1>
+        <p className="mx-auto mt-6 max-w-md text-[0.98rem] leading-relaxed text-v2-muted">
+          Die gesuchte Seite gibt es nicht (mehr). Zurück zur Startseite von{" "}
+          {business.name} oder rufen Sie uns direkt an.
+        </p>
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href="/"
+            className="v2-btn inline-flex items-center gap-2 rounded-full bg-v2-ice px-6 py-3.5 text-sm font-semibold text-v2-deep shadow-xl shadow-v2-ice/25"
+          >
+            Zur Startseite
+            <ArrowUpRight size={16} strokeWidth={2.6} />
+          </Link>
+          <a
+            href={business.phoneHref}
+            className="v2-btn inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-v2-text"
+          >
+            <Phone size={15} strokeWidth={2.3} />
             {business.phoneDisplay}
-          </Button>
+          </a>
         </div>
       </div>
     </div>
