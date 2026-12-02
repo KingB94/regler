@@ -1,0 +1,61 @@
+import type { Metadata } from "next";
+import Karriere from "@/components/v2/Karriere";
+import { business, jobs } from "@/data/business";
+
+const base = "https://regler-kaeltetechnik.vercel.app";
+const position = jobs.positions[0];
+
+export const metadata: Metadata = {
+  title: `Stellenanzeige: ${position.title}`,
+  description: `${business.name} sucht: ${position.title} ${position.suffix}. ${jobs.perks
+    .map((p) => `${p.title} ${p.detail}`)
+    .join(", ")}.`,
+  alternates: { canonical: "/karriere" },
+};
+
+// Google-Stellenmarkup. Nur Angaben aus der Anzeige des Kunden:
+// kein employmentType und kein Gehalt, solange diese nicht feststehen.
+const jobPostingLd = jobs.positions.map((p) => ({
+  "@context": "https://schema.org",
+  "@type": "JobPosting",
+  title: p.title,
+  description: [
+    `<p>${jobs.intro}</p>`,
+    "<ul>",
+    ...jobs.perks.map((perk) => `<li>${perk.title} ${perk.detail}</li>`),
+    "</ul>",
+    `<p>${jobs.cta} Per E-Mail an ${business.email} oder telefonisch unter ${business.phoneDisplay}.</p>`,
+  ].join(""),
+  datePosted: jobs.datePosted,
+  directApply: false,
+  url: `${base}/karriere`,
+  hiringOrganization: {
+    "@type": "Organization",
+    name: `${business.name} ${business.legalSuffix}`,
+    sameAs: base,
+    logo: `${base}/images/regler-wortmarke.png`,
+  },
+  jobLocation: {
+    "@type": "Place",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: business.address.street,
+      postalCode: business.address.zip,
+      addressLocality: business.address.city,
+      addressRegion: "Bayern",
+      addressCountry: "DE",
+    },
+  },
+}));
+
+export default function KarrierePage() {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jobPostingLd) }}
+      />
+      <Karriere asPage />
+    </>
+  );
+}

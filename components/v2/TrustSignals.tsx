@@ -13,8 +13,8 @@ const badges = [
   },
   {
     icon: ShieldCheck,
-    title: "Eingetragener Fachbetrieb",
-    text: `${business.legalForm}, ${business.registerNote}. Inhabergeführt von ${business.owner}.`,
+    title: "Kältemeisterfachbetrieb",
+    text: `Inhabergeführt von ${business.owner}, ${business.ownerRole}. ${business.legalForm}, ${business.registerNote}.`,
   },
   {
     icon: MapPin,

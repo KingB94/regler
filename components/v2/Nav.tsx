@@ -16,13 +16,12 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const local = withSections.includes(pathname) ? "" : "/";
-  const onHome = pathname === "/";
 
   const links = [
     { href: "/privat", label: "Privat" },
     { href: "/gewerbe", label: "Gewerbe" },
     { href: `${local}#ablauf`, label: "Vor-Ort-Termin" },
-    { href: onHome ? "#karriere" : "/#karriere", label: "Karriere" },
+    { href: "/karriere", label: "Karriere" },
     { href: `${local}#kontakt`, label: "Kontakt" },
   ];
 

@@ -197,13 +197,20 @@ export const privatServices: DetailService[] = [
   },
 ];
 
-export type Photo = { src: string; alt: string; caption: string };
+export type Photo = {
+  src: string;
+  alt: string;
+  caption: string;
+  // Bildausschnitt, z. B. für Hochformat-Fotos im Querformat-Rahmen
+  pos?: string;
+};
 
 export const gewerbePhotos: Photo[] = [
   {
-    src: "/images/gewerbe-kranhub.jpg",
-    alt: "Autokran hebt Verflüssiger auf ein Gebäude in der Innenstadt, davor der REGLER-Transporter",
+    src: "/images/gewerbe-kran-verfluessiger.jpg",
+    alt: "Autokran hebt Verflüssiger hoch über die Straße auf ein eingerüstetes Gebäude, davor der REGLER-Transporter",
     caption: "Verflüssiger per Kran aufs Dach",
+    pos: "object-[50%_58%]",
   },
   {
     src: "/images/gewerbe-kuehltheke.jpg",
@@ -245,25 +252,33 @@ export const vorOrt = {
 // ---------------------------------------------------------------
 // Stellenanzeige
 //
-// TODO: Platzhalter. Der Kunde schickt eine ausgearbeitete
-// Stellenanzeige nach. Dann hier Stellen, Text und Vorteile ersetzen
-// und das JobPosting-Markup für Google (app/(main)/page.tsx) prüfen.
+// Inhalte aus der Instagram-Anzeige des Kunden (Marketingplan,
+// Folie 1, Dezember 2026). Die Anzeige verlinkt auf /karriere.
+// Intro und Zitat stammen aus Woche 3 des Marketingplans
+// („Unsere Auftragslage ist überirdisch“, „Menschen, auf die man
+// sich verlassen kann“).
+// Arbeitszeitmodell (Voll-/Teilzeit) und Gehaltsangabe stehen nicht
+// in der Anzeige und fehlen deshalb auch im JobPosting-Markup.
 // ---------------------------------------------------------------
 
 export const jobs = {
   intro:
-    "Die Auftragsbücher sind voll, und es wird nicht weniger. Wir suchen Leute, die Technik mögen und gern mit anpacken. Ob mit Berufserfahrung oder als Azubi: Melde dich einfach.",
+    "Unsere Auftragslage ist überirdisch. Deshalb brauchen wir Dich: für Kälte, Klima und Wärme in unserem Familienunternehmen in Hettenshausen bei Pfaffenhofen.",
+  quote:
+    "Technik braucht Menschen, die sie verstehen, installieren und zum Laufen bringen.",
+  datePosted: "2026-12-02",
   positions: [
-    { title: "Mechatroniker/in für Kältetechnik (m/w/d)", type: "Vollzeit" },
     {
-      title: "Ausbildung Mechatroniker/in für Kältetechnik (m/w/d)",
-      type: "Ausbildung",
+      title: "Mechatronik-Meister für Kältetechnik",
+      suffix: "(Mensch)",
+      label: "Hettenshausen · Meister",
     },
   ],
   perks: [
-    "Kleines Team, kurze Wege, direkter Draht zum Meister",
-    "Jeden Tag anders: Wohnhaus, Café, Hochschule, Industrie",
-    "Technik auf Preisträger-Niveau",
-    "Gemeinsam auf Fachmessen",
+    { title: "Attraktive Vergütung", detail: "auf Industrieniveau" },
+    { title: "Eigenverantwortliches Arbeiten", detail: "mit moderner Technik" },
+    { title: "Geregelte Arbeitszeiten", detail: "ohne Bereitschaft" },
+    { title: "Sicherer Arbeitsplatz", detail: "in einem Familienunternehmen" },
   ],
+  cta: "Bewirb Dich jetzt!",
 };

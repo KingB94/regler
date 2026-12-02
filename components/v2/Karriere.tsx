@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Check, Phone } from "lucide-react";
@@ -14,7 +15,9 @@ const applyHref = (title?: string) =>
     `Bewerbung${title ? `: ${title}` : ""}`,
   )}`;
 
-export default function Karriere() {
+// Auf der Startseite ein Teaser, der auf /karriere verlinkt. Mit
+// asPage die vollständige Stellenanzeige (Ziel der Instagram-Werbung).
+export default function Karriere({ asPage = false }: { asPage?: boolean }) {
   const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -43,7 +46,11 @@ export default function Karriere() {
     <section
       id="karriere"
       ref={root}
-      className="relative overflow-hidden border-t border-v2-line/60 bg-v2-surface py-24 sm:py-32"
+      className={`relative overflow-hidden bg-v2-surface ${
+        asPage
+          ? "pb-24 pt-36 sm:pb-32 sm:pt-44"
+          : "border-t border-v2-line/60 py-24 sm:py-32"
+      }`}
     >
       <div className="pointer-events-none absolute -right-32 top-10 h-96 w-96 rounded-full bg-v2-ember/10 blur-[110px]" />
 
@@ -53,51 +60,72 @@ export default function Karriere() {
           <div className="lg:col-span-6">
             <p className="job-reveal flex items-center gap-2.5 font-mono text-[0.66rem] uppercase tracking-[0.24em] text-v2-ember">
               <span className="v2-ring-pulse h-1.5 w-1.5 rounded-full bg-v2-ember" />
-              Karriere bei Regler
+              {asPage ? "Stellenanzeige · Hettenshausen" : "Karriere bei Regler"}
             </p>
-            <h2 className="job-reveal mt-5 font-v2-display text-4xl font-extrabold leading-[1.02] tracking-tighter text-v2-text sm:text-6xl">
-              Wir suchen dich.
-              <span className="mt-1 block font-v2-serif text-[2.6rem] font-normal italic tracking-tight text-v2-ember sm:text-[4.2rem]">
-                Komm ins Team Regler.
-              </span>
-            </h2>
+            {asPage ? (
+              jobs.positions.map((p) => (
+                <h1
+                  key={p.title}
+                  className="job-reveal mt-5 font-v2-display text-4xl font-extrabold leading-[1.02] tracking-tighter text-v2-text sm:text-6xl"
+                >
+                  {p.title}
+                  <span className="mt-1 block font-v2-serif text-[2.6rem] font-normal italic tracking-tight text-v2-ember sm:text-[4.2rem]">
+                    {p.suffix}
+                  </span>
+                </h1>
+              ))
+            ) : (
+              <h2 className="job-reveal mt-5 font-v2-display text-4xl font-extrabold leading-[1.02] tracking-tighter text-v2-text sm:text-6xl">
+                Wir suchen dich.
+                <span className="mt-1 block font-v2-serif text-[2.6rem] font-normal italic tracking-tight text-v2-ember sm:text-[4.2rem]">
+                  Komm ins Team Regler.
+                </span>
+              </h2>
+            )}
             <p className="job-reveal mt-7 max-w-lg text-[0.98rem] leading-relaxed text-v2-muted sm:text-lg">
               {jobs.intro}
             </p>
+            {asPage && (
+              <blockquote className="job-reveal mt-8 max-w-lg border-l-2 border-v2-ember/70 pl-5 font-v2-serif text-xl italic leading-snug text-v2-text/90 sm:text-2xl">
+                „{jobs.quote}“
+              </blockquote>
+            )}
 
-            <ul className="mt-10 border-t border-v2-line/70">
-              {jobs.positions.map((p) => (
-                <li key={p.title} className="job-reveal border-b border-v2-line/70">
-                  <a
-                    href={applyHref(p.title)}
-                    className="group flex items-center gap-4 py-5"
-                  >
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-mono text-[0.6rem] uppercase tracking-[0.18em] text-v2-ember/80">
-                        {p.type}
+            {!asPage && (
+              <ul className="mt-10 border-t border-v2-line/70">
+                {jobs.positions.map((p) => (
+                  <li key={p.title} className="job-reveal border-b border-v2-line/70">
+                    <Link href="/karriere" className="group flex items-center gap-4 py-5">
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-mono text-[0.6rem] uppercase tracking-[0.18em] text-v2-ember/80">
+                          {p.label}
+                        </span>
+                        <span className="mt-1.5 block font-v2-display text-lg font-bold leading-snug tracking-tight text-v2-text transition-colors group-hover:text-v2-ember sm:text-xl">
+                          {p.title} {p.suffix}
+                        </span>
                       </span>
-                      <span className="mt-1.5 block font-v2-display text-lg font-bold leading-snug tracking-tight text-v2-text transition-colors group-hover:text-v2-ember sm:text-xl">
-                        {p.title}
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-v2-line text-v2-text/70 transition-all group-hover:border-v2-ember group-hover:bg-v2-ember group-hover:text-v2-deep">
+                        <ArrowUpRight size={16} strokeWidth={2.4} />
                       </span>
-                    </span>
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-v2-line text-v2-text/70 transition-all group-hover:border-v2-ember group-hover:bg-v2-ember group-hover:text-v2-deep">
-                      <ArrowUpRight size={16} strokeWidth={2.4} />
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
 
-            <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <ul className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${asPage ? "mt-10" : "mt-8"}`}>
               {jobs.perks.map((perk) => (
-                <li key={perk} className="job-reveal flex items-start gap-2.5">
+                <li key={perk.title} className="job-reveal flex items-start gap-2.5">
                   <Check
                     size={14}
                     strokeWidth={3}
-                    className="mt-0.5 shrink-0 text-v2-ember"
+                    className="mt-1 shrink-0 text-v2-ember"
                   />
-                  <span className="text-[0.88rem] leading-snug text-v2-text/80">
-                    {perk}
+                  <span className="text-[0.92rem] leading-snug">
+                    <span className="block font-semibold text-v2-text">
+                      {perk.title}
+                    </span>
+                    <span className="block text-v2-muted">{perk.detail}</span>
                   </span>
                 </li>
               ))}
@@ -105,10 +133,10 @@ export default function Karriere() {
 
             <div className="job-reveal mt-10 flex flex-wrap items-center gap-3">
               <a
-                href={applyHref()}
+                href={applyHref(asPage ? jobs.positions[0]?.title : undefined)}
                 className="v2-btn inline-flex items-center gap-2 rounded-full bg-v2-ember px-6 py-3.5 text-sm font-semibold text-v2-deep shadow-xl shadow-v2-ember/20"
               >
-                Jetzt bewerben
+                {jobs.cta}
                 <ArrowUpRight size={16} strokeWidth={2.6} />
               </a>
               <a
@@ -119,9 +147,15 @@ export default function Karriere() {
                 Lieber kurz anrufen
               </a>
             </div>
-            <p className="job-reveal mt-4 text-[0.8rem] text-v2-muted/80">
-              Kein Anschreiben nötig. Ein paar Zeilen zu dir reichen.
-            </p>
+            {!asPage && (
+              <Link
+                href="/karriere"
+                className="job-reveal mt-5 inline-flex items-center gap-1.5 text-[0.85rem] font-medium text-v2-muted transition-colors hover:text-v2-ember"
+              >
+                Zur Stellenanzeige
+                <ArrowUpRight size={14} strokeWidth={2.4} />
+              </Link>
+            )}
           </div>
 
           {/* Fotos */}

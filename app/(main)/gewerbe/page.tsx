@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PageHero from "@/components/v2/PageHero";
 import ServicesGrid from "@/components/v2/ServicesGrid";
 import PhotoStrip from "@/components/v2/PhotoStrip";
+import Zeitraffer from "@/components/v2/Zeitraffer";
 import Protocol from "@/components/v2/Protocol";
 import TrustSignals from "@/components/v2/TrustSignals";
 import Contact from "@/components/v2/Contact";
@@ -33,6 +34,7 @@ export default function GewerbePage() {
         accent="gebaut und betreut haben"
         photos={gewerbePhotos}
       />
+      <Zeitraffer />
       <Protocol />
       <TrustSignals />
       <Contact segment="Gewerbe" />

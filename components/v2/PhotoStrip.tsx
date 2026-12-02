@@ -33,7 +33,7 @@ export default function PhotoStrip({ eyebrow, title, accent, photos }: Props) {
                 alt={lead.alt}
                 fill
                 sizes="(max-width: 1024px) 92vw, 620px"
-                className="object-cover transition-transform duration-[1.2s] group-hover:scale-[1.03]"
+                className={`object-cover transition-transform duration-[1.2s] group-hover:scale-[1.03] ${lead.pos ?? ""}`}
               />
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-v2-deep/90 to-transparent p-5 pt-16 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-white/80">
                 {lead.caption}
@@ -50,7 +50,7 @@ export default function PhotoStrip({ eyebrow, title, accent, photos }: Props) {
                 alt={p.alt}
                 fill
                 sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 300px"
-                className="object-cover transition-transform duration-[1.2s] group-hover:scale-[1.04]"
+                className={`object-cover transition-transform duration-[1.2s] group-hover:scale-[1.04] ${p.pos ?? ""}`}
               />
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-v2-deep/90 to-transparent p-4 pt-12 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-white/80">
                 {p.caption}

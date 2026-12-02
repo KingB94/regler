@@ -107,7 +107,7 @@ export default function Footer() {
           </p>
           <div className="flex gap-6">
             <Link
-              href="/#karriere"
+              href="/karriere"
               className="transition-colors hover:text-v2-ice"
             >
               Karriere
