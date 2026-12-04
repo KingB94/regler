@@ -1,0 +1,21 @@
+{
+  // Auslieferung über Cloudflare Workers: statische Dateien aus `out/`,
+  // davor ein kleiner Worker für die Weiterleitung auf www.
+  // Deploy: `npm run deploy` — baut nach `out/` und lädt hoch.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "regler",
+  "compatibility_date": "2026-12-01",
+  "main": "worker/index.js",
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    // Der Worker muss jede Anfrage sehen, sonst würde die Adresse ohne
+    // www direkt aus den Dateien bedient und nie weitergeleitet.
+    "run_worker_first": true,
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "www.regler-kaeltetechnik.de", "custom_domain": true },
+    { "pattern": "regler-kaeltetechnik.de", "custom_domain": true }
+  ]
+}

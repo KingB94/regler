@@ -41,11 +41,12 @@ export default function DatenschutzPage() {
         <section>
           <h2 className="font-v2-display text-lg font-bold tracking-tight text-v2-text">2. Hosting</h2>
           <p className="mt-2">
-            Diese Website wird bei Vercel Inc. gehostet. Dabei können technisch bedingt
+            Diese Website wird über das Netzwerk der Cloudflare, Inc. (101 Townsend St.,
+            San Francisco, CA 94107, USA) ausgeliefert. Dabei können technisch bedingt
             Server-Logdaten (z. B. IP-Adresse, Datum und Uhrzeit des Zugriffs, aufgerufene
             Seite, Browsertyp) verarbeitet werden, um die Website sicher und stabil
-            auszuliefern. [Bitte prüfen, ob mit Vercel ein Auftragsverarbeitungsvertrag (DPA)
-            abgeschlossen wurde bzw. werden muss, und diesen Abschnitt entsprechend ergänzen.]
+            auszuliefern. [Bitte prüfen, ob mit Cloudflare ein Auftragsverarbeitungsvertrag
+            (DPA) abgeschlossen wurde bzw. werden muss, und diesen Abschnitt entsprechend ergänzen.]
           </p>
         </section>
 
