@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/data/business";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://regler-kaeltetechnik.vercel.app";
+  const base = siteUrl;
   return [
     { url: base, changeFrequency: "monthly", priority: 1 },
     { url: `${base}/privat`, changeFrequency: "monthly", priority: 0.9 },

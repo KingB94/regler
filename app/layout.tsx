@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { business, award } from "@/data/business";
+import { business, award, siteUrl } from "@/data/business";
 import SmoothAnchors from "@/components/SmoothAnchors";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://regler-kaeltetechnik.vercel.app"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${business.name} – ${business.claim} | Kälte, Klima, Wärmepumpen`,
     template: `%s – ${business.name}`,
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     title: `${business.name} – ${business.legalSuffix}`,
     description:
       "Drei Welten, ein Regler: Kälte, Klima und Wärmepumpen für Privat und Gewerbe. Ausgezeichnet mit dem Deutschen Kältepreis 2016.",
-    url: "https://regler-kaeltetechnik.vercel.app",
+    url: siteUrl,
     siteName: business.name,
     locale: "de_DE",
     type: "website",
@@ -47,8 +47,8 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "HVACBusiness",
     name: `${business.name} ${business.legalSuffix}`,
-    image: "https://regler-kaeltetechnik.vercel.app/images/gewerbe-kranhub.jpg",
-    logo: "https://regler-kaeltetechnik.vercel.app/images/regler-wortmarke.png",
+    image: `${siteUrl}/images/gewerbe-kranhub.jpg`,
+    logo: `${siteUrl}/images/regler-wortmarke.png`,
     slogan: business.claim,
     telephone: business.phoneDisplay,
     email: business.email,

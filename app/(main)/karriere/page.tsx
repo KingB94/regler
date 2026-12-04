@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Karriere from "@/components/v2/Karriere";
-import { business, jobs } from "@/data/business";
+import { business, jobs, siteUrl } from "@/data/business";
 
-const base = "https://regler-kaeltetechnik.vercel.app";
-const position = jobs.positions[0];
+const base = siteUrl;
 
 export const metadata: Metadata = {
-  title: `Stellenanzeige: ${position.title}`,
-  description: `${business.name} sucht: ${position.title} ${position.suffix}. ${jobs.perks
-    .map((p) => `${p.title} ${p.detail}`)
-    .join(", ")}.`,
+  title: "Stellenanzeigen: Meister und Geselle Kältetechnik",
+  description: `${business.name} sucht: ${jobs.positions
+    .map((p) => p.seoTitle)
+    .join(" und ")}. ${jobs.perks.map((p) => `${p.title} ${p.detail}`).join(", ")}.`,
   alternates: { canonical: "/karriere" },
 };
 
@@ -18,9 +17,10 @@ export const metadata: Metadata = {
 const jobPostingLd = jobs.positions.map((p) => ({
   "@context": "https://schema.org",
   "@type": "JobPosting",
-  title: p.title,
+  title: p.seoTitle,
   description: [
     `<p>${jobs.intro}</p>`,
+    `<p>${p.note}</p>`,
     "<ul>",
     ...jobs.perks.map((perk) => `<li>${perk.title} ${perk.detail}</li>`),
     "</ul>",
@@ -28,7 +28,7 @@ const jobPostingLd = jobs.positions.map((p) => ({
   ].join(""),
   datePosted: jobs.datePosted,
   directApply: false,
-  url: `${base}/karriere`,
+  url: `${base}/karriere#${p.slug}`,
   hiringOrganization: {
     "@type": "Organization",
     name: `${business.name} ${business.legalSuffix}`,

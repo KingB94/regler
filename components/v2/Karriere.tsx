@@ -63,17 +63,12 @@ export default function Karriere({ asPage = false }: { asPage?: boolean }) {
               {asPage ? "Stellenanzeige · Hettenshausen" : "Karriere bei Regler"}
             </p>
             {asPage ? (
-              jobs.positions.map((p) => (
-                <h1
-                  key={p.title}
-                  className="job-reveal mt-5 font-v2-display text-4xl font-extrabold leading-[1.02] tracking-tighter text-v2-text sm:text-6xl"
-                >
-                  {p.title}
-                  <span className="mt-1 block font-v2-serif text-[2.6rem] font-normal italic tracking-tight text-v2-ember sm:text-[4.2rem]">
-                    {p.suffix}
-                  </span>
-                </h1>
-              ))
+              <h1 className="job-reveal mt-5 font-v2-display text-4xl font-extrabold leading-[1.02] tracking-tighter text-v2-text sm:text-6xl">
+                Wir suchen Verstärkung.
+                <span className="mt-1 block font-v2-serif text-[2.6rem] font-normal italic tracking-tight text-v2-ember sm:text-[4.2rem]">
+                  Zwei Stellen, ein Team.
+                </span>
+              </h1>
             ) : (
               <h2 className="job-reveal mt-5 font-v2-display text-4xl font-extrabold leading-[1.02] tracking-tighter text-v2-text sm:text-6xl">
                 Wir suchen dich.
@@ -91,11 +86,43 @@ export default function Karriere({ asPage = false }: { asPage?: boolean }) {
               </blockquote>
             )}
 
+            {asPage && (
+              <ol className="mt-12 space-y-4">
+                {jobs.positions.map((p) => (
+                  <li
+                    key={p.slug}
+                    id={p.slug}
+                    className="job-reveal scroll-mt-28 rounded-2xl border border-v2-line/70 bg-v2-deep/40 p-6 sm:p-7"
+                  >
+                    <p className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-v2-ember/80">
+                      {p.label}
+                    </p>
+                    <h2 className="mt-2 font-v2-display text-2xl font-bold leading-tight tracking-tight text-v2-text sm:text-[1.7rem]">
+                      {p.title}{" "}
+                      <span className="font-v2-serif font-normal italic text-v2-ember">
+                        {p.suffix}
+                      </span>
+                    </h2>
+                    <p className="mt-3 max-w-md text-[0.95rem] leading-relaxed text-v2-muted">
+                      {p.note}
+                    </p>
+                    <a
+                      href={applyHref(p.title)}
+                      className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-v2-ember transition-colors hover:text-v2-text"
+                    >
+                      Auf diese Stelle bewerben
+                      <ArrowUpRight size={15} strokeWidth={2.5} />
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            )}
+
             {!asPage && (
               <ul className="mt-10 border-t border-v2-line/70">
                 {jobs.positions.map((p) => (
                   <li key={p.title} className="job-reveal border-b border-v2-line/70">
-                    <Link href="/karriere" className="group flex items-center gap-4 py-5">
+                    <Link href={`/karriere#${p.slug}`} className="group flex items-center gap-4 py-5">
                       <span className="min-w-0 flex-1">
                         <span className="block font-mono text-[0.6rem] uppercase tracking-[0.18em] text-v2-ember/80">
                           {p.label}
@@ -113,7 +140,12 @@ export default function Karriere({ asPage = false }: { asPage?: boolean }) {
               </ul>
             )}
 
-            <ul className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${asPage ? "mt-10" : "mt-8"}`}>
+            {asPage && (
+              <p className="job-reveal mt-12 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-v2-muted">
+                Für beide Stellen
+              </p>
+            )}
+            <ul className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${asPage ? "mt-5" : "mt-8"}`}>
               {jobs.perks.map((perk) => (
                 <li key={perk.title} className="job-reveal flex items-start gap-2.5">
                   <Check
@@ -133,7 +165,7 @@ export default function Karriere({ asPage = false }: { asPage?: boolean }) {
 
             <div className="job-reveal mt-10 flex flex-wrap items-center gap-3">
               <a
-                href={applyHref(asPage ? jobs.positions[0]?.title : undefined)}
+                href={applyHref()}
                 className="v2-btn inline-flex items-center gap-2 rounded-full bg-v2-ember px-6 py-3.5 text-sm font-semibold text-v2-deep shadow-xl shadow-v2-ember/20"
               >
                 {jobs.cta}

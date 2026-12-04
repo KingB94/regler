@@ -7,6 +7,10 @@
 // die mit "// TODO" markierten Werte.
 // ---------------------------------------------------------------
 
+// Live-Adresse der Website (mit www). Basis für Canonical, Sitemap,
+// robots.txt und das strukturierte Google-Markup.
+export const siteUrl = "https://www.regler-kaeltetechnik.de";
+
 export const business = {
   name: "REGLER",
   legalSuffix: "Klima & Kältetechnik GmbH & Co. KG",
@@ -235,11 +239,24 @@ export const jobs = {
   quote:
     "Technik braucht Menschen, die sie verstehen, installieren und zum Laufen bringen.",
   datePosted: "2026-12-02",
+  // Zwei Stellen laut Martin (04.12.2026): Meister und ausgelernter
+  // Geselle. „(Mensch)“ ersetzt wie in seiner Anzeige das (m/w/d).
   positions: [
     {
+      slug: "meister",
       title: "Mechatronik-Meister für Kältetechnik",
       suffix: "(Mensch)",
-      label: "Hettenshausen · Meister",
+      label: "Stelle 1 · Meister",
+      seoTitle: "Mechatronik-Meister für Kältetechnik (m/w/d)",
+      note: "Mit Meisterbrief als Mechatroniker für Kältetechnik oder Kälteanlagenbauer.",
+    },
+    {
+      slug: "geselle",
+      title: "Mechatroniker für Kältetechnik",
+      suffix: "(Mensch)",
+      label: "Stelle 2 · Geselle / Facharbeiter",
+      seoTitle: "Mechatroniker für Kältetechnik / Kälteanlagenbauer (m/w/d)",
+      note: "Ausgelernt als Mechatroniker für Kältetechnik oder, wie es früher hieß, Kälteanlagenbauer. Berufserfahrung ist gern gesehen.",
     },
   ],
   perks: [
