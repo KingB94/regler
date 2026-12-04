@@ -66,12 +66,12 @@ export default function Karriere({ asPage = false }: { asPage?: boolean }) {
               <h1 className="job-reveal mt-5 font-v2-display text-4xl font-extrabold leading-[1.02] tracking-tighter text-v2-text sm:text-6xl">
                 Wir suchen Verstärkung.
                 <span className="mt-1 block font-v2-serif text-[2.6rem] font-normal italic tracking-tight text-v2-ember sm:text-[4.2rem]">
-                  Zwei Stellen, ein Team.
+                  Werde Teil des Teams.
                 </span>
               </h1>
             ) : (
               <h2 className="job-reveal mt-5 font-v2-display text-4xl font-extrabold leading-[1.02] tracking-tighter text-v2-text sm:text-6xl">
-                Wir suchen dich.
+                Wir suchen dich!
                 <span className="mt-1 block font-v2-serif text-[2.6rem] font-normal italic tracking-tight text-v2-ember sm:text-[4.2rem]">
                   Komm ins Team Regler.
                 </span>
